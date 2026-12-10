@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Walkman & Carta 📼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #120e17;
+      --bg-2: #221730;
+      --walkman-body: #2c2d35;
+      --walkman-silver: #c8ccd4;
+      --accent: #ff5e7e;
+      --accent-2: #ffb347;
+      --cassette-body: #202026;
+      --cassette-label: #f4ead5;
+      --paper: #fbf5e8;
+      --ink: #2b2433;
+      --text: #f7f4fb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #36214d 0%, var(--bg-2) 48%, var(--bg-1) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px 44px;
+    }
+
+    .app-shell:fullscreen,
+    .app-shell:-webkit-full-screen {
+      width: 100%;
+      min-height: 100dvh;
+      max-width: 100%;
+      background: radial-gradient(circle at top, #36214d 0%, var(--bg-2) 48%, var(--bg-1) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 14px 14px 24px;
+      overflow-y: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* =========================================
+       REPRODUCTOR DE CASETES (ESTILO WALKMAN)
+       ========================================= */
+    .walkman {
+      background: linear-gradient(160deg, #3a3c47 0%, var(--walkman-body) 55%, #1e1f26 100%);
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      border: 3px solid #4d505e;
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 0.18);
+      position: relative;
+      user-select: none;
+    }
+
+    .walkman-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #dfe2e8 0%, var(--walkman-silver) 100%);
+      color: #1c1d24;
+      padding: 7px 11px;
+      border-radius: 14px;
+      margin-bottom: 13px;
+      box-shadow: inset 0 1px 0 #fff, 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .led-indicator {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4b1d24;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+      transition: background 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+
+    .walkman.playing .led-indicator {
+      background: #ff2e55;
+      box-shadow: 0 0 10px #ff2e55, 0 0 18px #ff5e7e;
+    }
+
+    .top-right-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lcd-counter {
+      font-family: 'Share Tech Mono', monospace;
+      background: #1c241e;
+      color: #7dff9b;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      border: 1.5px solid #59606e;
+      letter-spacing: 1px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-fullscreen {
+      background: #22242c;
+      color: #f4f6fa;
+      border: 1.5px solid #5c6170;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 0 #111217;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn-fullscreen:active {
+      transform: translateY(1px);
+      background: #333642;
+    }
+
+    /* Compartimento / Puerta del casete */
+    .deck-door {
+      background: #14151a;
+      border-radius: 18px;
+      padding: 13px;
+      border: 3px solid #525666;
+      position: relative;
+      box-shadow:
+        inset 0 8px 22px rgba(0, 0, 0, 0.85),
+        0 2px 0 rgba(255, 255, 255, 0.12);
+      perspective: 900px;
+      overflow: hidden;
+    }
+
+    .deck-glass {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.03) 42%,
+        rgba(255, 255, 255, 0) 60%,
+        rgba(255, 255, 255, 0.07) 100%
+      );
+      pointer-events: none;
+      z-index: 4;
+      border-radius: 15px;
+    }
+
+    .deck-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      z-index: 5;
+      font-size: 0.6rem;
+      letter-spacing: 1.2px;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       SELECTOR DE CINTAS AL DAR EJECT
+       ========================================= */
+    .tape-tray {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: rgba(15, 14, 21, 0.93);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 13px 14px;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .walkman.ejected .tape-tray {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .tray-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffd6e0;
+    }
+
+    .tape-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 175px;
+      overflow-y: auto;
+    }
+
+    .tape-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 11px;
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .tape-option:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .tape-option.active {
+      border-color: var(--accent);
+      background: rgba(255, 94, 126, 0.18);
+    }
+
+    .tape-option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .tape-option-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tape-option-info strong {
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tape-option-info span {
+      font-size: 0.72rem;
+      color: #b8aec8;
+    }
+
+    .tape-side-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      background: #23232b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #f4ead5;
+      flex-shrink: 0;
+    }
+
+    /* Casete dentro del deck */
+    .cassette {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.58 / 1;
+      background: linear-gradient(145deg, #2b2b34 0%, var(--cassette-body) 100%);
+      border-radius: 12px;
+      padding: 12px;
+      border: 2px solid #3c3c48;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transform-origin: bottom center;
+    }
+
+    .walkman.ejected .cassette {
+      transform: translateY(-22px) rotateX(22deg) scale(0.94);
+      opacity: 0.35;
+    }
+
+    .screw {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #121216;
+      border: 1px solid #4a4a58;
+    }
+    .screw.tl { top: 7px; left: 7px; }
+    .screw.tr { top: 7px; right: 7px; }
+    .screw.bl { bottom: 7px; left: 7px; }
+    .screw.br { bottom: 7px; right: 7px; }
+
+    .cassette-label {
+      background: var(--cassette-label);
+      color: #222;
+      border-radius: 8px;
+      padding: 8px 12px 10px;
+      height: 75%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 2px #d8c8a8;
+      transition: background 0.3s ease;
+    }
+
+    .label-stripes {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 30px;
+      height: 10px;
+      background: linear-gradient(
+        to bottom,
+        var(--stripe-1, #ff5e7e) 0%,
+        var(--stripe-1, #ff5e7e) 50%,
+        var(--stripe-2, #ffb347) 50%,
+        var(--stripe-2, #ffb347) 100%
+      );
+    }
+
+    .label-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1;
+      border-bottom: 1px dashed #b4a486;
+      padding-bottom: 2px;
+    }
+
+    .side-badge {
+      background: #23232b;
+      color: #f5ebd6;
+      font-weight: 700;
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .mix-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f1b24;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 78%;
+    }
+
+    .tape-window {
+      z-index: 1;
+      margin: auto auto 2px;
+      width: 78%;
+      height: 48px;
+      background: #15151b;
+      border-radius: 24px;
+      border: 2.5px solid #353542;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tape-ribbon {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      height: 20px;
+      background: repeating-linear-gradient(
+        90deg,
+        #3a2318 0px,
+        #4e3021 10px,
+        #2b1911 20px
+      );
+      opacity: 0.85;
+      z-index: 0;
+    }
+
+    .reel {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #f5ebd6;
+      border: 4px solid #4a2e1f;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reel::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #18181f;
+      border: 2px dashed #8a7f6d;
+    }
+
+    .walkman.playing .reel {
+      animation: spin 2.2s linear infinite;
+    }
+
+    .walkman.scanning .reel {
+      animation: spin 0.35s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .cassette-bottom {
+      width: 68%;
+      height: 19%;
+      margin: 0 auto;
+      background: #17171d;
+      border-top: 2px solid #3f3f4d;
+      clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 16px;
+    }
+
+    .hole {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0d0d11;
+      border: 1px solid #343440;
+    }
+
+    /* Barra de cinta / progreso integrada */
+    .deck-progress {
+      margin: 13px 4px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .song-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #d6d9e2;
+    }
+
+    .song-line strong {
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-line span {
+      font-size: 0.78rem;
+      color: #9ea3b4;
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Botonera mecánica física del reproductor */
+    .mech-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      background: #16171d;
+      padding: 8px;
+      border-radius: 14px;
+      border: 2px solid #3c3f4d;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .mech-btn {
+      background: linear-gradient(180deg, #e5e8ef 0%, #b5bac6 100%);
+      color: #1c1d24;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 3px 8px;
+      cursor: pointer;
+      touch-action: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.62rem;
+      letter-spacing: 0.4px;
+      box-shadow:
+        0 4px 0 #6f7482,
+        0 6px 10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 #fff;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    .mech-btn .icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .mech-btn:active,
+    .mech-btn.pressed {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #6f7482,
+        0 2px 4px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, #cfd3dc 0%, #9fa5b3 100%);
+    }
+
+    .mech-btn.play-btn.pressed {
+      background: linear-gradient(180deg, #ff7a95 0%, var(--accent) 100%);
+      color: #fff;
+      box-shadow: 0 1px 0 #9e2a43, 0 0 14px rgba(255, 94, 126, 0.5);
+    }
+
+    /* =========================================
+       HOJA DE CARTA
+       ========================================= */
+    .letter-paper {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 24px 20px 26px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+      position: relative;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(176, 157, 128, 0.28) 32px
+      );
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 30px;
+      width: 1.5px;
+      background: rgba(255, 94, 126, 0.35);
+    }
+
+    .letter-content {
+      padding-left: 18px;
+    }
+
+    .letter-date {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: #7c6f82;
+      text-align: right;
+      margin-bottom: 4px;
+    }
+
+    .letter-salutation {
+      font-family: 'Caveat', cursive;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #241934;
+      margin-bottom: 8px;
+    }
+
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.42rem;
+      line-height: 32px;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .letter-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #b83352;
+      text-align: right;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="container">
+      <!-- REPRODUCTOR DE CASETES (WALKMAN) -->
+      <section class="walkman" id="walkman">
+        <div class="walkman-top">
+          <div class="brand">
+            <span class="led-indicator"></span>
+            <span>CASSETTE DECK</span>
+          </div>
+          <div class="top-right-group">
+            <div class="lcd-counter" id="lcdCounter">00:00</div>
+            <button type="button" class="btn-fullscreen" id="btnFullscreen" title="Pantalla completa">
+              <span id="fsIcon">⛶</span>
+              <span id="fsText">PANTALLA</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PUERTA CON CRISTAL Y CASETE ADENTRO -->
+        <div class="deck-door">
+          <div class="deck-glass"></div>
+          <div class="deck-badge">AUTO REVERSE • DOLBY NR</div>
+
+          <!-- BANDEJA SELECTORA DE CINTAS (SE ABRE CON EJECT) -->
+          <div class="tape-tray" id="tapeTray">
+            <div class="tray-header">
+              <span>📼 Elige una cinta</span>
+              <span style="font-size: 0.68rem; color: #b8aec8;">Toca para insertar</span>
+            </div>
+            <div class="tape-list" id="tapeList"></div>
+          </div>
+
+          <div class="cassette" id="cassette">
+            <span class="screw tl"></span>
+            <span class="screw tr"></span>
+            <span class="screw bl"></span>
+            <span class="screw br"></span>
+
+            <div class="cassette-label" id="cassetteLabel">
+              <div class="label-stripes" id="labelStripes"></div>
+              <div class="label-header">
+                <span class="side-badge" id="sideBadge">CINTA 01</span>
+                <span class="mix-title" id="cassetteTitle">Para ti ♥</span>
+              </div>
+
+              <div class="tape-window">
+                <div class="tape-ribbon"></div>
+                <div class="reel"></div>
+                <div class="reel"></div>
+              </div>
+            </div>
+
+            <div class="cassette-bottom">
+              <span class="hole"></span>
+              <span class="hole"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TÍTULO Y BARRA DE CINTA -->
+        <div class="deck-progress">
+          <div class="song-line">
+            <strong id="songTitle">Pedacito de mi corazón</strong>
+            <span id="songArtist">Siddhartha</span>
+          </div>
+          <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" />
+        </div>
+
+        <!-- BOTONES MECÁNICOS -->
+        <div class="mech-buttons">
+          <button type="button" class="mech-btn" id="btnRew" title="Mantén presionado para retroceder">
+            <span class="icon">⏪</span>
+            <span>REW</span>
+          </button>
+          <button type="button" class="mech-btn play-btn" id="btnPlay" title="Reproducir">
+            <span class="icon">▶</span>
+            <span>PLAY</span>
+          </button>
+          <button type="button" class="mech-btn" id="btnPause" title="Pausar">
+            <span class="icon">⏸</span>
+            <span>PAUSE</span>
+          </button>
+          <button type="button" class="mech-btn" id="btnFwd" title="Mantén presionado para adelantar">
+            <span class="icon">⏩</span>
+            <span>FF</span>
+          </button>
+          <button type="button" class="mech-btn" id="btnEject" title="Abrir tapa y cambiar cinta">
+            <span class="icon">⏏</span>
+            <span>EJECT</span>
+          </button>
+        </div>
+
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+
+      <!-- CARTA -->
+      <article class="letter-paper">
+        <div class="letter-content">
+          <div class="letter-date">Diciembre, 2026</div>
+          <div class="letter-salutation" id="letterSalutation">Hola...</div>
+          <p class="letter-body" id="letterBody">
+            Quise dejarte esta pequeña carta junto con estas cintas porque cada canción me recuerda a ti.
+
+            Si presionas EJECT en el reproductor puedes cambiar de casete; dale PLAY mientras lees esto.
+          </p>
+          <div class="letter-sign">Con cariño ♥</div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    // =====================================================
+    // AGREGA O EDITA TUS CANCIONES / CINTAS AQUÍ
+    // =====================================================
+    const CINTAS = [
+      {
+        side: 'CINTA 01',
+        labelTitle: 'Para ti ♥',
+        song: 'Pedacito de mi corazón',
+        artist: 'Siddhartha',
+        src: 'Enjambre - Vinculo.mp3',
+        paperColor: '#f4ead5',
+        stripe1: '#ff5e7e',
+        stripe2: '#ffb347',
+        note: 'Quise dejarte esta pequeña carta junto con estas cintas porque cada canción me recuerda a ti.\n\nSi presionas EJECT en el reproductor puedes cambiar de casete; dale PLAY mientras lees esto.'
+      },
+      {
+        side: 'CINTA 02',
+        labelTitle: 'Nuestros días ✨',
+        song: 'Háblate de Mí',
+        artist: 'Jósean Log',
+        src: 'Enjambre - Vinculo.mp3',
+        paperColor: '#e4f0f5',
+        stripe1: '#3a86ff',
+        stripe2: '#8ecae6',
+        note: 'Esta segunda cinta es para cuando quieras sonreír un rato y acordarte de los momentos más bonitos que hemos compartido.'
+      },
+      {
+        side: 'CINTA 03',
+        labelTitle: 'Siempre contigo 🌙',
+        song: 'Coming Up Roses',
+        artist: 'Harry Styles',
+        src: 'cancion3.mp3',
+        paperColor: '#f3e6f5',
+        stripe1: '#9b5de5',
+        stripe2: '#f15bb5',
+        note: 'Y esta última cinta es para recordarte que, pase lo que pase, siempre me da muchísimo gusto coincidir contigo.'
+      }
+    ];
+
+    const appShell = document.getElementById('appShell');
+    const audio = document.getElementById('audio');
+    const walkman = document.getElementById('walkman');
+    const lcdCounter = document.getElementById('lcdCounter');
+    const seekBar = document.getElementById('seekBar');
+    const tapeList = document.getElementById('tapeList');
+
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const fsIcon = document.getElementById('fsIcon');
+    const fsText = document.getElementById('fsText');
+
+    const cassetteLabel = document.getElementById('cassetteLabel');
+    const labelStripes = document.getElementById('labelStripes');
+    const sideBadge = document.getElementById('sideBadge');
+    const cassetteTitle = document.getElementById('cassetteTitle');
+    const songTitle = document.getElementById('songTitle');
+    const songArtist = document.getElementById('songArtist');
+    const letterBody = document.getElementById('letterBody');
+
+    const btnPlay = document.getElementById('btnPlay');
+    const btnPause = document.getElementById('btnPause');
+    const btnRew = document.getElementById('btnRew');
+    const btnFwd = document.getElementById('btnFwd');
+    const btnEject = document.getElementById('btnEject');
+
+    let currentIndex = 0;
+    let scanInterval = null;
+    let activeScanBtn = null;
+    let wasPlayingBeforeScan = false;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateButtonStates() {
+      const isEjected = walkman.classList.contains('ejected');
+      btnPlay.classList.toggle('pressed', !audio.paused && !activeScanBtn);
+      btnPause.classList.toggle('pressed', audio.paused && audio.currentTime > 0 && !isEjected && !activeScanBtn);
+      btnEject.classList.toggle('pressed', isEjected);
+    }
+
+    function isFullscreenActive() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function syncFullscreenUI() {
+      const active = isFullscreenActive();
+      fsIcon.textContent = active ? '✕' : '⛶';
+      fsText.textContent = active ? 'SALIR' : 'PANTALLA';
+    }
+
+    btnFullscreen.addEventListener('click', async () => {
+      try {
+        if (!isFullscreenActive()) {
+          if (appShell.requestFullscreen) {
+            await appShell.requestFullscreen();
+          } else if (appShell.webkitRequestFullscreen) {
+            await appShell.webkitRequestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            await document.webkitExitFullscreen();
+          }
+        }
+      } catch (err) {
+        appShell.classList.toggle('expanded-fallback');
+      }
+    });
+
+    document.addEventListener('fullscreenchange', syncFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
+    function renderTapeList() {
+      tapeList.innerHTML = '';
+      CINTAS.forEach((cinta, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tape-option ${idx === currentIndex ? 'active' : ''}`;
+        btn.innerHTML = `
+          <div class="tape-option-left">
+            <span class="mini-swatch" style="background: linear-gradient(135deg, ${cinta.stripe1}, ${cinta.stripe2});"></span>
+            <div class="tape-option-info">
+              <strong>${cinta.song}</strong>
+              <span>${cinta.artist} — "${cinta.labelTitle}"</span>
+            </div>
+          </div>
+          <span class="tape-side-tag">${cinta.side}</span>
+        `;
+        btn.addEventListener('click', () => {
+          loadTape(idx, true);
+        });
+        tapeList.appendChild(btn);
+      });
+    }
+
+    function loadTape(index, autoCloseAndPlay = false) {
+      stopScanning();
+      currentIndex = index;
+      const cinta = CINTAS[index];
+
+      audio.pause();
+      audio.src = cinta.src;
+      audio.currentTime = 0;
+      seekBar.value = 0;
+      lcdCounter.textContent = '00:00';
+
+      sideBadge.textContent = cinta.side;
+      cassetteTitle.textContent = cinta.labelTitle;
+      songTitle.textContent = cinta.song;
+      songArtist.textContent = cinta.artist;
+      cassetteLabel.style.background = cinta.paperColor;
+      labelStripes.style.setProperty('--stripe-1', cinta.stripe1);
+      labelStripes.style.setProperty('--stripe-2', cinta.stripe2);
+
+      if (cinta.note) {
+        letterBody.textContent = cinta.note;
+      }
+
+      renderTapeList();
+
+      if (autoCloseAndPlay) {
+        walkman.classList.remove('ejected');
+        audio.play().catch(() => {
+          updateButtonStates();
+        });
+      }
+      updateButtonStates();
+    }
+
+    function stopScanning() {
+      if (scanInterval !== null) {
+        clearInterval(scanInterval);
+        scanInterval = null;
+      }
+      if (activeScanBtn) {
+        activeScanBtn.classList.remove('pressed');
+        activeScanBtn = null;
+      }
+      walkman.classList.remove('scanning');
+      if (wasPlayingBeforeScan && !walkman.classList.contains('ejected')) {
+        audio.play().catch(() => {});
+      }
+      wasPlayingBeforeScan = false;
+      updateButtonStates();
+    }
+
+    function startScanning(direction, btnEl) {
+      if (walkman.classList.contains('ejected')) return;
+      stopScanning();
+
+      wasPlayingBeforeScan = !audio.paused;
+      if (!audio.paused) {
+        audio.pause();
+      }
+
+      activeScanBtn = btnEl;
+      btnEl.classList.add('pressed');
+      walkman.classList.add('scanning');
+
+      const stepSeconds = 0.25;
+      const tickMs = 50;
+
+      const advance = () => {
+        const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+        let nextTime = audio.currentTime + direction * stepSeconds;
+
+        if (nextTime <= 0) {
+          audio.currentTime = 0;
+          seekBar.value = 0;
+          lcdCounter.textContent = formatTime(0);
+          stopScanning();
+          return;
+        }
+
+        if (dur > 0 && nextTime >= dur) {
+          audio.currentTime = dur;
+          seekBar.value = dur;
+          lcdCounter.textContent = formatTime(dur);
+          stopScanning();
+          return;
+        }
+
+        audio.currentTime = nextTime;
+        seekBar.value = nextTime;
+        lcdCounter.textContent = formatTime(nextTime);
+      };
+
+      advance();
+      scanInterval = setInterval(advance, tickMs);
+    }
+
+    ['pointerdown', 'touchstart'].forEach((evtName) => {
+      btnRew.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        startScanning(-1, btnRew);
+      }, { passive: false });
+
+      btnFwd.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        startScanning(1, btnFwd);
+      }, { passive: false });
+    });
+
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((evtName) => {
+      window.addEventListener(evtName, stopScanning);
+    });
+
+    btnRew.addEventListener('pointerleave', () => {
+      if (activeScanBtn === btnRew) stopScanning();
+    });
+    btnFwd.addEventListener('pointerleave', () => {
+      if (activeScanBtn === btnFwd) stopScanning();
+    });
+
+    btnPlay.addEventListener('click', () => {
+      stopScanning();
+      walkman.classList.remove('ejected');
+      audio.play();
+    });
+
+    btnPause.addEventListener('click', () => {
+      stopScanning();
+      audio.pause();
+    });
+
+    btnEject.addEventListener('click', () => {
+      stopScanning();
+      const opening = !walkman.classList.contains('ejected');
+      if (opening) {
+        audio.pause();
+        walkman.classList.add('ejected');
+      } else {
+        walkman.classList.remove('ejected');
+      }
+      updateButtonStates();
+    });
+
+    audio.addEventListener('play', () => {
+      walkman.classList.add('playing');
+      walkman.classList.remove('ejected');
+      updateButtonStates();
+    });
+
+    audio.addEventListener('pause', () => {
+      walkman.classList.remove('playing');
+      updateButtonStates();
+    });
+
+    audio.addEventListener('ended', () => {
+      stopScanning();
+      walkman.classList.remove('playing');
+      seekBar.value = 0;
+      lcdCounter.textContent = '00:00';
+      updateButtonStates();
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      seekBar.max = audio.duration || 100;
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (!activeScanBtn) {
+        seekBar.value = audio.currentTime;
+        lcdCounter.textContent = formatTime(audio.currentTime);
+      }
+    });
+
+    seekBar.addEventListener('input', () => {
+      audio.currentTime = seekBar.value;
+    });
+
+    loadTape(0, false);
+  </script>
+</body>
+</html>
