@@ -367,6 +367,9 @@
             .tape-option-info span {
                 font-size: 0.72rem;
                 color: #b8aec8;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .tape-side-tag {
@@ -625,7 +628,25 @@
                 overflow: hidden;
             }
 
+            .seek-markers {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                z-index: 2;
+            }
+
+            .seek-marker {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: rgba(255, 255, 255, 0.55);
+                transform: translateX(-50%);
+            }
+
             .seek-fill {
+                position: relative;
+                z-index: 1;
                 height: 100%;
                 width: 0%;
                 background: linear-gradient(90deg, var(--accent), var(--accent-2));
@@ -637,6 +658,7 @@
                 position: absolute;
                 left: 0%;
                 top: 50%;
+                z-index: 3;
                 width: 16px;
                 height: 16px;
                 border-radius: 50%;
@@ -650,6 +672,125 @@
 
             .seek-track.dragging .seek-thumb {
                 transform: translate(-50%, -50%) scale(1.18);
+            }
+
+            /* Lista de canciones dentro de la cinta */
+            .tape-tracklist {
+                margin: 0 4px 12px;
+                background: #15161d;
+                border: 1.5px solid #383b48;
+                border-radius: 12px;
+                padding: 8px 9px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55);
+            }
+
+            .tracklist-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.68rem;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+                color: #aeb4c6;
+                padding: 0 2px;
+            }
+
+            .tracklist-counter {
+                font-family: "Share Tech Mono", monospace;
+                color: #ffd07b;
+                font-size: 0.72rem;
+            }
+
+            .tracklist-items {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                max-height: 132px;
+                overflow-y: auto;
+                padding-right: 2px;
+            }
+
+            .track-item {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 8px;
+                padding: 6px 8px;
+                color: #d9dce6;
+                cursor: pointer;
+                text-align: left;
+                font-family: "Outfit", sans-serif;
+                transition:
+                    background 0.16s ease,
+                    border-color 0.16s ease;
+            }
+
+            .track-item:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .track-item.active {
+                background: rgba(255, 94, 126, 0.18);
+                border-color: rgba(255, 94, 126, 0.65);
+                color: #ffffff;
+            }
+
+            .track-time {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 0.74rem;
+                color: #ffd07b;
+                background: rgba(0, 0, 0, 0.35);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                padding: 2px 6px;
+                border-radius: 5px;
+                flex-shrink: 0;
+            }
+
+            .track-item.active .track-time {
+                background: rgba(255, 94, 126, 0.25);
+                border-color: rgba(255, 179, 71, 0.55);
+                color: #ffe3a8;
+            }
+
+            .track-meta {
+                min-width: 0;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 1px;
+            }
+
+            .track-meta strong {
+                font-size: 0.8rem;
+                font-weight: 600;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .track-meta span {
+                font-size: 0.69rem;
+                color: #9ea4b8;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .track-playing-dot {
+                font-size: 0.7rem;
+                color: var(--accent);
+                opacity: 0;
+                flex-shrink: 0;
+            }
+
+            .track-item.active .track-playing-dot {
+                opacity: 1;
             }
 
             /* Botonera mecánica física del reproductor */
@@ -1018,22 +1159,113 @@
                 background: linear-gradient(90deg, #49e676, #9affb6);
             }
 
+            .app-shell.is-expanded .seek-marker,
+            .app-shell:fullscreen .seek-marker,
+            .app-shell:-webkit-full-screen .seek-marker {
+                background: rgba(183, 255, 202, 0.55);
+            }
+
+            .app-shell.is-expanded .tape-tracklist,
+            .app-shell:fullscreen .tape-tracklist,
+            .app-shell:-webkit-full-screen .tape-tracklist {
+                flex: 1 1 auto;
+                min-height: 0;
+                margin: 0;
+                padding: 7px 8px;
+                background: linear-gradient(180deg, #141a16 0%, #101512 100%);
+                border: 1.5px solid #485258;
+                border-radius: 10px;
+                gap: 5px;
+            }
+
+            .app-shell.is-expanded .tracklist-header,
+            .app-shell:fullscreen .tracklist-header,
+            .app-shell:-webkit-full-screen .tracklist-header {
+                font-family: "Share Tech Mono", monospace;
+                font-size: 0.58rem;
+                color: #7dff9b;
+            }
+
+            .app-shell.is-expanded .tracklist-counter,
+            .app-shell:fullscreen .tracklist-counter,
+            .app-shell:-webkit-full-screen .tracklist-counter {
+                font-size: 0.6rem;
+                color: #b7ffca;
+            }
+
+            .app-shell.is-expanded .tracklist-items,
+            .app-shell:fullscreen .tracklist-items,
+            .app-shell:-webkit-full-screen .tracklist-items {
+                max-height: none;
+                flex: 1 1 auto;
+                min-height: 0;
+            }
+
+            .app-shell.is-expanded .track-item,
+            .app-shell:fullscreen .track-item,
+            .app-shell:-webkit-full-screen .track-item {
+                padding: 4px 6px;
+                gap: 6px;
+                border-radius: 6px;
+            }
+
+            .app-shell.is-expanded .track-item.active,
+            .app-shell:fullscreen .track-item.active,
+            .app-shell:-webkit-full-screen .track-item.active {
+                background: rgba(125, 255, 155, 0.14);
+                border-color: rgba(125, 255, 155, 0.55);
+            }
+
+            .app-shell.is-expanded .track-time,
+            .app-shell:fullscreen .track-time,
+            .app-shell:-webkit-full-screen .track-time {
+                font-size: 0.62rem;
+                padding: 1px 5px;
+                color: #8fffab;
+            }
+
+            .app-shell.is-expanded .track-meta strong,
+            .app-shell:fullscreen .track-meta strong,
+            .app-shell:-webkit-full-screen .track-meta strong {
+                font-size: 0.7rem;
+            }
+
+            .app-shell.is-expanded .track-meta span,
+            .app-shell:fullscreen .track-meta span,
+            .app-shell:-webkit-full-screen .track-meta span {
+                font-size: 0.58rem;
+                color: #79b88a;
+            }
+
+            .app-shell.is-expanded .track-playing-dot,
+            .app-shell:fullscreen .track-playing-dot,
+            .app-shell:-webkit-full-screen .track-playing-dot {
+                color: #7dff9b;
+            }
+
             .app-shell.is-expanded .walkman-body-panel,
             .app-shell:fullscreen .walkman-body-panel,
             .app-shell:-webkit-full-screen .walkman-body-panel {
-                flex: 1 1 auto;
+                flex: 0 0 auto;
                 min-height: 0;
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
-                padding: 9px 10px;
-                border-radius: 12px;
+                gap: 6px;
+                padding: 7px 9px;
+                border-radius: 10px;
                 background: linear-gradient(160deg, #323540 0%, #22242c 60%, #191a21 100%);
                 border: 1.5px solid #4d5160;
                 box-shadow:
                     inset 0 1px 0 rgba(255, 255, 255, 0.14),
                     inset 0 -3px 8px rgba(0, 0, 0, 0.45);
                 overflow: hidden;
+            }
+
+            .app-shell.is-expanded .speaker-grill,
+            .app-shell:fullscreen .speaker-grill,
+            .app-shell:-webkit-full-screen .speaker-grill {
+                display: none;
             }
 
             .body-badges {
@@ -1309,9 +1541,19 @@
                             >
                                 <div class="seek-rail">
                                     <div class="seek-fill" id="seekFill"></div>
+                                    <div class="seek-markers" id="seekMarkers"></div>
                                 </div>
                                 <div class="seek-thumb" id="seekThumb"></div>
                             </div>
+                        </div>
+
+                        <!-- LISTA DE CANCIONES DE LA CINTA ACTUAL -->
+                        <div class="tape-tracklist" id="tapeTracklist">
+                            <div class="tracklist-header">
+                                <span>🎵 Pistas de la cinta</span>
+                                <span class="tracklist-counter" id="trackCounter">01/01</span>
+                            </div>
+                            <div class="tracklist-items" id="tracklistItems"></div>
                         </div>
 
                         <!-- RELLENO DE CUERPO DEL REPRODUCTOR (MODO EXPANDIDO) -->
@@ -1391,40 +1633,46 @@
         <script>
             // =====================================================
             // AGREGA O EDITA TUS CANCIONES / CINTAS AQUÍ
+            // Cada cinta apunta a un archivo de audio (src) y puede
+            // incluir varias canciones en `tracks`, indicando en qué
+            // minuto inicia cada una ("mm:ss" o segundos).
             // =====================================================
             const CINTAS = [
                 {
                     side: "CINTA 01",
                     labelTitle: "u r electric babe 🌩️",
-                    song: "Electric Love",
-                    artist: "BØRNS",
                     src: "Electric Love - BØRNS.m4a",
                     paperColor: "#f4ead5",
                     stripe1: "#ff5e7e",
                     stripe2: "#ffb347",
                     note: "Quise dejarte esta pequeña carta junto con estas cintas porque cada canción me recuerda a ti.\n\nSi presionas EJECT en el reproductor puedes cambiar de casete; dale PLAY mientras lees esto.",
+                    tracks: [
+                        { start: "00:00", song: "Electric Love", artist: "BØRNS" },
+                        { start: "01:00", song: "Hablate de mi", artist: "BØRNS" }
+                        // Ejemplo para agregar más canciones en esta misma cinta:
+                        // { start: "03:38", song: "Nombre de la canción 2", artist: "Artista 2" },
+                        // { start: "07:12", song: "Nombre de la canción 3", artist: "Artista 3" },
+                    ],
                 },
                 {
                     side: "CINTA 02",
                     labelTitle: "Nuestros días ✨",
-                    song: "Háblate de Mí",
-                    artist: "Jósean Log",
                     src: "Enjambre - Vinculo.mp3",
                     paperColor: "#e4f0f5",
                     stripe1: "#3a86ff",
                     stripe2: "#8ecae6",
                     note: "Esta segunda cinta es para cuando quieras sonreír un rato y acordarte de los momentos más bonitos que hemos compartido.",
+                    tracks: [{ start: "00:00", song: "Háblate de Mí", artist: "Jósean Log" }],
                 },
                 {
                     side: "CINTA 03",
                     labelTitle: "Siempre contigo 🌙",
-                    song: "Coming Up Roses",
-                    artist: "Harry Styles",
                     src: "cancion3.mp3",
                     paperColor: "#f3e6f5",
                     stripe1: "#9b5de5",
                     stripe2: "#f15bb5",
                     note: "Y esta última cinta es para recordarte que, pase lo que pase, siempre me da muchísimo gusto coincidir contigo.",
+                    tracks: [{ start: "00:00", song: "Coming Up Roses", artist: "Harry Styles" }],
                 },
             ];
 
@@ -1436,8 +1684,11 @@
             const lcdDuration = document.getElementById("lcdDuration");
             const seekBar = document.getElementById("seekBar");
             const seekFill = document.getElementById("seekFill");
+            const seekMarkers = document.getElementById("seekMarkers");
             const seekThumb = document.getElementById("seekThumb");
             const tapeList = document.getElementById("tapeList");
+            const trackCounter = document.getElementById("trackCounter");
+            const tracklistItems = document.getElementById("tracklistItems");
 
             const btnFullscreen = document.getElementById("btnFullscreen");
             const fsIcon = document.getElementById("fsIcon");
@@ -1460,6 +1711,9 @@
             const btnEject = document.getElementById("btnEject");
 
             let currentIndex = 0;
+            let currentTrackIndex = 0;
+            let currentTracks = [];
+            let pendingSeekTime = null;
             let isRandom = false;
             let scanInterval = null;
             let activeScanBtn = null;
@@ -1467,11 +1721,173 @@
             let isDraggingSeek = false;
             let usedNativeFullscreen = false;
 
+            function parseTimeToSeconds(val) {
+                if (typeof val === "number" && Number.isFinite(val)) {
+                    return Math.max(0, val);
+                }
+                if (typeof val !== "string") return 0;
+                const clean = val.trim();
+                if (!clean) return 0;
+                const parts = clean.split(":").map(Number);
+                if (parts.some(n => !Number.isFinite(n) || n < 0)) return 0;
+                if (parts.length === 3) {
+                    return parts[0] * 3600 + parts[1] * 60 + parts[2];
+                }
+                if (parts.length === 2) {
+                    return parts[0] * 60 + parts[1];
+                }
+                return parts[0] || 0;
+            }
+
             function formatTime(sec) {
-                if (!Number.isFinite(sec)) return "00:00";
-                const m = Math.floor(sec / 60);
-                const s = Math.floor(sec % 60);
-                return `${m < 10 ? "0" : ""}${m}:${s < 10 ? "0" : ""}${s}`;
+                if (!Number.isFinite(sec) || sec < 0) return "00:00";
+                const total = Math.floor(sec);
+                const h = Math.floor(total / 3600);
+                const m = Math.floor((total % 3600) / 60);
+                const s = total % 60;
+                const mm = `${m < 10 ? "0" : ""}${m}`;
+                const ss = `${s < 10 ? "0" : ""}${s}`;
+                if (h > 0) {
+                    return `${h}:${mm}:${ss}`;
+                }
+                return `${mm}:${ss}`;
+            }
+
+            function escapeHtml(str) {
+                return String(str ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function getTapeTracks(cinta) {
+                const rawList = Array.isArray(cinta.tracks) && cinta.tracks.length > 0
+                    ? cinta.tracks
+                    : Array.isArray(cinta.canciones) && cinta.canciones.length > 0
+                      ? cinta.canciones
+                      : [{ start: 0, song: cinta.song || "Sin título", artist: cinta.artist || "" }];
+
+                return rawList
+                    .map(t => {
+                        const startSec = parseTimeToSeconds(t.start ?? t.inicio ?? 0);
+                        return {
+                            song: t.song || "Sin título",
+                            artist: t.artist || "",
+                            startSec,
+                            startLabel: formatTime(startSec),
+                        };
+                    })
+                    .sort((a, b) => a.startSec - b.startSec);
+            }
+
+            function getTrackIndexAtTime(tracks, sec) {
+                if (!tracks.length) return 0;
+                const time = Number.isFinite(sec) ? Math.max(0, sec) : 0;
+                let activeIdx = 0;
+                for (let i = 0; i < tracks.length; i++) {
+                    if (time + 0.05 >= tracks[i].startSec) {
+                        activeIdx = i;
+                    } else {
+                        break;
+                    }
+                }
+                return activeIdx;
+            }
+
+            function padTwo(n) {
+                return n < 10 ? `0${n}` : String(n);
+            }
+
+            function syncActiveTrackUI(timeSec, forceUpdate = false) {
+                if (!currentTracks.length) return;
+                const nextTrackIdx = getTrackIndexAtTime(currentTracks, timeSec);
+                if (!forceUpdate && nextTrackIdx === currentTrackIndex) return;
+
+                currentTrackIndex = nextTrackIdx;
+                const track = currentTracks[currentTrackIndex];
+                songTitle.textContent = track.song;
+                songArtist.textContent = track.artist;
+                trackCounter.textContent = `${padTwo(currentTrackIndex + 1)}/${padTwo(currentTracks.length)}`;
+
+                const items = tracklistItems.querySelectorAll(".track-item");
+                items.forEach((el, idx) => {
+                    const isActive = idx === currentTrackIndex;
+                    el.classList.toggle("active", isActive);
+                    if (isActive && !forceUpdate && !isDraggingSeek && !activeScanBtn) {
+                        const top = el.offsetTop - tracklistItems.offsetTop;
+                        const bottom = top + el.offsetHeight;
+                        if (top < tracklistItems.scrollTop) {
+                            tracklistItems.scrollTo({ top, behavior: "smooth" });
+                        } else if (bottom > tracklistItems.scrollTop + tracklistItems.clientHeight) {
+                            tracklistItems.scrollTo({
+                                top: bottom - tracklistItems.clientHeight,
+                                behavior: "smooth",
+                            });
+                        }
+                    }
+                });
+            }
+
+            function renderSeekMarkers() {
+                seekMarkers.innerHTML = "";
+                const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+                if (dur <= 0 || currentTracks.length <= 1) return;
+
+                currentTracks.forEach(track => {
+                    if (track.startSec <= 0 || track.startSec >= dur) return;
+                    const marker = document.createElement("span");
+                    marker.className = "seek-marker";
+                    marker.style.left = `${(track.startSec / dur) * 100}%`;
+                    marker.title = `${track.startLabel} — ${track.song}`;
+                    seekMarkers.appendChild(marker);
+                });
+            }
+
+            function renderTrackList() {
+                tracklistItems.innerHTML = "";
+                currentTracks.forEach((track, idx) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = `track-item ${idx === currentTrackIndex ? "active" : ""}`;
+                    btn.innerHTML = `
+                        <span class="track-time">${escapeHtml(track.startLabel)}</span>
+                        <div class="track-meta">
+                            <strong>${escapeHtml(track.song)}</strong>
+                            <span>${escapeHtml(track.artist)}</span>
+                        </div>
+                        <span class="track-playing-dot" aria-hidden="true">▶</span>
+                    `;
+                    btn.addEventListener("click", () => {
+                        jumpToTrack(idx, true);
+                    });
+                    tracklistItems.appendChild(btn);
+                });
+            }
+
+            function jumpToTrack(trackIdx, autoPlay = true) {
+                if (!currentTracks.length) return;
+                const clampedIdx = Math.max(0, Math.min(currentTracks.length - 1, trackIdx));
+                const track = currentTracks[clampedIdx];
+                stopScanning();
+
+                if (audio.readyState >= 1) {
+                    pendingSeekTime = null;
+                    audio.currentTime = track.startSec;
+                } else {
+                    pendingSeekTime = track.startSec;
+                }
+
+                updateSeekUI(track.startSec);
+
+                if (autoPlay) {
+                    walkman.classList.remove("ejected");
+                    audio.play().catch(() => {
+                        updateButtonStates();
+                    });
+                }
+                updateButtonStates();
             }
 
             function updateSeekUI(currentSec) {
@@ -1484,6 +1900,7 @@
                 seekBar.setAttribute("aria-valuenow", String(time));
                 lcdCounter.textContent = formatTime(time);
                 lcdDuration.textContent = `${formatTime(time)} / ${formatTime(dur)}`;
+                syncActiveTrackUI(time, false);
             }
 
             function updateButtonStates() {
@@ -1609,18 +2026,24 @@
             function renderTapeList() {
                 tapeList.innerHTML = "";
                 CINTAS.forEach((cinta, idx) => {
+                    const tracks = getTapeTracks(cinta);
                     const btn = document.createElement("button");
                     btn.type = "button";
                     btn.className = `tape-option ${idx === currentIndex ? "active" : ""}`;
+                    const titleText = tracks.length > 1 ? cinta.labelTitle : tracks[0].song;
+                    const subtitleText =
+                        tracks.length > 1
+                            ? `${tracks.length} canciones • ${tracks.map(t => t.song).join(", ")}`
+                            : `${tracks[0].artist} — "${cinta.labelTitle}"`;
                     btn.innerHTML = `
           <div class="tape-option-left">
-            <span class="mini-swatch" style="background: linear-gradient(135deg, ${cinta.stripe1}, ${cinta.stripe2});"></span>
+            <span class="mini-swatch" style="background: linear-gradient(135deg, ${escapeHtml(cinta.stripe1)}, ${escapeHtml(cinta.stripe2)});"></span>
             <div class="tape-option-info">
-              <strong>${cinta.song}</strong>
-              <span>${cinta.artist} — "${cinta.labelTitle}"</span>
+              <strong>${escapeHtml(titleText)}</strong>
+              <span>${escapeHtml(subtitleText)}</span>
             </div>
           </div>
-          <span class="tape-side-tag">${cinta.side}</span>
+          <span class="tape-side-tag">${escapeHtml(cinta.side)}</span>
         `;
                     btn.addEventListener("click", () => {
                         loadTape(idx, true);
@@ -1629,20 +2052,27 @@
                 });
             }
 
-            function loadTape(index, autoCloseAndPlay = false) {
+            function loadTape(index, autoCloseAndPlay = false, initialTrackIdx = 0) {
                 stopScanning();
                 currentIndex = index;
                 const cinta = CINTAS[index];
+                currentTracks = getTapeTracks(cinta);
+
+                const clampedTrackIdx = Math.max(0, Math.min(currentTracks.length - 1, initialTrackIdx));
+                const startAt = currentTracks[clampedTrackIdx]?.startSec ?? 0;
 
                 audio.pause();
                 audio.src = cinta.src;
-                audio.currentTime = 0;
-                updateSeekUI(0);
+                pendingSeekTime = startAt > 0 ? startAt : null;
+                audio.currentTime = startAt;
+
+                renderTrackList();
+                renderSeekMarkers();
+                syncActiveTrackUI(startAt, true);
+                updateSeekUI(startAt);
 
                 sideBadge.textContent = cinta.side;
                 cassetteTitle.textContent = cinta.labelTitle;
-                songTitle.textContent = cinta.song;
-                songArtist.textContent = cinta.artist;
                 cassetteLabel.style.background = cinta.paperColor;
                 labelStripes.style.setProperty("--stripe-1", cinta.stripe1);
                 labelStripes.style.setProperty("--stripe-2", cinta.stripe2);
@@ -1776,11 +2206,41 @@
             }
 
             function playNextTape() {
-                loadTape(getNextIndex(), true);
+                loadTape(getNextIndex(), true, 0);
+            }
+
+            function playNextTrackOrTape() {
+                if (isRandom) {
+                    const candidates = [];
+                    CINTAS.forEach((cinta, tIdx) => {
+                        const tracks = getTapeTracks(cinta);
+                        tracks.forEach((_, trIdx) => {
+                            if (tIdx !== currentIndex || trIdx !== currentTrackIndex) {
+                                candidates.push({ tapeIdx: tIdx, trackIdx: trIdx });
+                            }
+                        });
+                    });
+                    if (candidates.length > 0) {
+                        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+                        if (pick.tapeIdx === currentIndex) {
+                            jumpToTrack(pick.trackIdx, true);
+                        } else {
+                            loadTape(pick.tapeIdx, true, pick.trackIdx);
+                        }
+                        return;
+                    }
+                }
+
+                if (currentTrackIndex + 1 < currentTracks.length) {
+                    jumpToTrack(currentTrackIndex + 1, true);
+                    return;
+                }
+
+                playNextTape();
             }
 
             btnNext.addEventListener("click", () => {
-                playNextTape();
+                playNextTrackOrTape();
             });
 
             btnRand.addEventListener("click", () => {
@@ -1814,7 +2274,7 @@
             audio.addEventListener("ended", () => {
                 stopScanning();
                 if (isRandom) {
-                    playNextTape();
+                    playNextTrackOrTape();
                     return;
                 }
                 walkman.classList.remove("playing");
@@ -1823,6 +2283,12 @@
             });
 
             audio.addEventListener("loadedmetadata", () => {
+                if (pendingSeekTime !== null) {
+                    const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+                    audio.currentTime = dur > 0 ? Math.min(dur, pendingSeekTime) : pendingSeekTime;
+                    pendingSeekTime = null;
+                }
+                renderSeekMarkers();
                 updateSeekUI(audio.currentTime);
             });
 
