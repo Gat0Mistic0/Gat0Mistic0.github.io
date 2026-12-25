@@ -792,7 +792,7 @@
             }
 
             /* =========================================
-               MODO REPRODUCTOR REAL (EXPANDIDO / FULLSCREEN)
+               MODO REPRODUCTOR REAL (GIRO FORZADO EN PORTRAIT)
                ========================================= */
             .app-shell.is-expanded,
             .app-shell:fullscreen,
@@ -800,15 +800,14 @@
                 position: fixed;
                 inset: 0;
                 z-index: 9999;
-                width: 100%;
-                height: 100%;
+                width: 100vw;
+                height: 100dvh;
                 max-width: none;
-                background: radial-gradient(circle at 50% 35%, #2c1e3d 0%, #16111f 60%, #09070c 100%);
+                background: radial-gradient(circle at 50% 42%, #2c1e3d 0%, #16111f 55%, #09070c 100%);
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
-                    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+                padding: 10px;
                 overflow: hidden;
             }
 
@@ -821,14 +820,31 @@
             .app-shell.is-expanded .container,
             .app-shell:fullscreen .container,
             .app-shell:-webkit-full-screen .container {
-                width: 100%;
-                height: 100%;
-                max-width: 480px;
-                max-height: 100%;
+                width: min(94vw, calc(92dvh * 1.48));
+                height: auto;
+                aspect-ratio: 1.48 / 1;
+                max-width: none;
                 gap: 0;
+                flex-shrink: 0;
                 display: flex;
                 justify-content: center;
                 align-items: center;
+            }
+
+            /* En portrait se fuerza el giro a 90deg con dimensiones calculadas por JS */
+            @media (orientation: portrait) {
+                .app-shell.is-expanded .container,
+                .app-shell:fullscreen .container,
+                .app-shell:-webkit-full-screen .container {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: var(--rot-w, 86dvh);
+                    height: var(--rot-h, 92vw);
+                    aspect-ratio: auto;
+                    transform: translate(-50%, -50%) rotate(90deg);
+                    transform-origin: center center;
+                }
             }
 
             .app-shell.is-expanded .walkman,
@@ -836,11 +852,12 @@
             .app-shell:-webkit-full-screen .walkman {
                 width: 100%;
                 height: 100%;
-                max-height: 820px;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-                padding: 12px;
+                display: grid;
+                grid-template-columns: 1.45fr 1fr;
+                grid-template-rows: auto 1fr auto;
+                column-gap: 10px;
+                row-gap: 8px;
+                padding: 10px 12px 11px;
                 border-radius: 22px;
                 border: 3px solid #595d6e;
                 background: linear-gradient(165deg, #434654 0%, #2b2d36 42%, #1b1c23 100%);
@@ -890,9 +907,10 @@
             .app-shell.is-expanded .walkman-top,
             .app-shell:fullscreen .walkman-top,
             .app-shell:-webkit-full-screen .walkman-top {
-                flex: 0 0 auto;
+                grid-column: 1 / -1;
+                grid-row: 1;
                 margin-bottom: 0;
-                padding: 6px 10px;
+                padding: 5px 10px;
                 border-radius: 12px;
                 background: linear-gradient(180deg, #e7eaef 0%, #bec3ce 100%);
                 border: 1px solid #8a909e;
@@ -901,12 +919,15 @@
             .app-shell.is-expanded .deck-door,
             .app-shell:fullscreen .deck-door,
             .app-shell:-webkit-full-screen .deck-door {
-                flex: 0 0 auto;
+                grid-column: 1;
+                grid-row: 2;
+                height: 100%;
+                min-height: 0;
                 width: 100%;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                padding: 10px;
+                padding: 8px;
                 border-radius: 15px;
                 border: 3px solid #63687b;
                 background: radial-gradient(circle at center, #1b1c24 0%, #0f1014 100%);
@@ -920,17 +941,20 @@
             .app-shell:-webkit-full-screen .cassette {
                 width: 100%;
                 max-width: 100%;
+                max-height: 100%;
                 aspect-ratio: 1.58 / 1;
             }
 
             .app-shell.is-expanded .side-controls,
             .app-shell:fullscreen .side-controls,
             .app-shell:-webkit-full-screen .side-controls {
-                flex: 1 1 auto;
-                min-height: 0;
+                grid-column: 2;
+                grid-row: 2;
                 display: flex;
                 flex-direction: column;
-                gap: 8px;
+                gap: 7px;
+                min-height: 0;
+                min-width: 0;
             }
 
             .app-shell.is-expanded .deck-progress,
@@ -941,9 +965,9 @@
                 background: linear-gradient(180deg, #151d17 0%, #101612 100%);
                 border: 2px solid #59606e;
                 border-radius: 12px;
-                padding: 8px 10px;
+                padding: 7px 9px;
                 box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85);
-                gap: 4px;
+                gap: 3px;
             }
 
             .app-shell.is-expanded .lcd-status-row,
@@ -953,7 +977,7 @@
                 justify-content: space-between;
                 align-items: center;
                 font-family: "Share Tech Mono", monospace;
-                font-size: 0.62rem;
+                font-size: 0.58rem;
                 letter-spacing: 0.6px;
                 color: #7dff9b;
             }
@@ -963,7 +987,7 @@
             .app-shell:-webkit-full-screen .song-line strong {
                 font-family: "Share Tech Mono", monospace;
                 color: #b7ffca;
-                font-size: 0.82rem;
+                font-size: 0.76rem;
             }
 
             .app-shell.is-expanded .song-line span,
@@ -971,7 +995,7 @@
             .app-shell:-webkit-full-screen .song-line span {
                 font-family: "Share Tech Mono", monospace;
                 color: #6fd38a;
-                font-size: 0.72rem;
+                font-size: 0.66rem;
             }
 
             .app-shell.is-expanded .seek-rail,
@@ -979,7 +1003,7 @@
             .app-shell:-webkit-full-screen .seek-rail {
                 background: #0b110d;
                 border-color: #2f4b38;
-                height: 6px;
+                height: 5px;
             }
 
             .app-shell.is-expanded .seek-fill,
@@ -994,7 +1018,7 @@
                 flex: 1 1 auto;
                 min-height: 0;
                 margin: 0;
-                padding: 8px;
+                padding: 7px 8px;
                 background: linear-gradient(180deg, #141a16 0%, #101512 100%);
                 border: 1.5px solid #485258;
                 border-radius: 10px;
@@ -1014,10 +1038,11 @@
             .app-shell.is-expanded .mech-buttons,
             .app-shell:fullscreen .mech-buttons,
             .app-shell:-webkit-full-screen .mech-buttons {
-                flex: 0 0 auto;
+                grid-column: 1 / -1;
+                grid-row: 3;
                 grid-template-columns: repeat(7, 1fr);
-                gap: 5px;
-                padding: 8px 6px;
+                gap: 6px;
+                padding: 6px;
                 background: #121318;
                 border-radius: 13px;
             }
@@ -1025,7 +1050,7 @@
             .app-shell.is-expanded .mech-btn,
             .app-shell:fullscreen .mech-btn,
             .app-shell:-webkit-full-screen .mech-btn {
-                padding: 12px 2px 10px;
+                padding: 8px 2px 7px;
                 border-radius: 8px;
                 font-size: 0.56rem;
                 position: relative;
@@ -1042,67 +1067,6 @@
                 height: 2px;
                 border-radius: 2px;
                 background: rgba(0, 0, 0, 0.16);
-            }
-
-            /* Diseño Deck apaisado (Celular acostado / PC) */
-            @media (orientation: landscape) {
-                .app-shell.is-expanded .container,
-                .app-shell:fullscreen .container,
-                .app-shell:-webkit-full-screen .container {
-                    max-width: min(960px, 96vw);
-                    max-height: 94vh;
-                }
-
-                .app-shell.is-expanded .walkman,
-                .app-shell:fullscreen .walkman,
-                .app-shell:-webkit-full-screen .walkman {
-                    display: grid;
-                    grid-template-columns: 1.45fr 1fr;
-                    grid-template-rows: auto 1fr auto;
-                    column-gap: 12px;
-                    row-gap: 10px;
-                    max-height: 540px;
-                }
-
-                .app-shell.is-expanded .walkman-top,
-                .app-shell:fullscreen .walkman-top,
-                .app-shell:-webkit-full-screen .walkman-top {
-                    grid-column: 1 / -1;
-                    grid-row: 1;
-                }
-
-                .app-shell.is-expanded .deck-door,
-                .app-shell:fullscreen .deck-door,
-                .app-shell:-webkit-full-screen .deck-door {
-                    grid-column: 1;
-                    grid-row: 2;
-                    height: 100%;
-                    min-height: 0;
-                }
-
-                .app-shell.is-expanded .cassette,
-                .app-shell:fullscreen .cassette,
-                .app-shell:-webkit-full-screen .cassette {
-                    width: auto;
-                    height: 100%;
-                    max-height: 100%;
-                    max-width: 100%;
-                }
-
-                .app-shell.is-expanded .side-controls,
-                .app-shell:fullscreen .side-controls,
-                .app-shell:-webkit-full-screen .side-controls {
-                    grid-column: 2;
-                    grid-row: 2;
-                    min-height: 0;
-                }
-
-                .app-shell.is-expanded .mech-buttons,
-                .app-shell:fullscreen .mech-buttons,
-                .app-shell:-webkit-full-screen .mech-buttons {
-                    grid-column: 1 / -1;
-                    grid-row: 3;
-                }
             }
 
             /* =========================================
@@ -1472,6 +1436,7 @@
             ];
 
             const appShell = document.getElementById("appShell");
+            const containerEl = document.querySelector(".container");
             const audio = document.getElementById("audio");
             const walkman = document.getElementById("walkman");
             const lcdCounter = document.getElementById("lcdCounter");
@@ -1515,6 +1480,25 @@
             let wasPlayingBeforeScan = false;
             let isDraggingSeek = false;
             let usedNativeFullscreen = false;
+
+            function updateRotatedDimensions() {
+                if (!isExpandedActive()) {
+                    containerEl.style.removeProperty("--rot-w");
+                    containerEl.style.removeProperty("--rot-h");
+                    return;
+                }
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                if (vh > vw) {
+                    const rotW = Math.max(280, vh - 24);
+                    const rotH = Math.min(vw - 20, rotW / 1.48);
+                    containerEl.style.setProperty("--rot-w", `${rotW}px`);
+                    containerEl.style.setProperty("--rot-h", `${rotH}px`);
+                } else {
+                    containerEl.style.removeProperty("--rot-w");
+                    containerEl.style.removeProperty("--rot-h");
+                }
+            }
 
             function parseTimeToSeconds(val) {
                 if (typeof val === "number" && Number.isFinite(val)) return Math.max(0, val);
@@ -1716,6 +1700,7 @@
                 fsIcon.textContent = active ? "✕" : "⛶";
                 fsText.textContent = active ? "SALIR" : "EXPANDIR";
                 btnFullscreen.title = active ? "Salir del reproductor" : "Expandir reproductor";
+                updateRotatedDimensions();
             }
 
             async function enterExpandedPlayer() {
@@ -1735,6 +1720,13 @@
                         }
                     }
                 } catch (err) {}
+
+                try {
+                    if (screen.orientation && screen.orientation.lock) {
+                        await screen.orientation.lock("landscape");
+                    }
+                } catch (err) {}
+
                 syncFullscreenUI();
             }
 
@@ -1742,6 +1734,12 @@
                 appShell.classList.remove("is-expanded");
                 document.body.classList.remove("player-expanded");
                 usedNativeFullscreen = false;
+
+                try {
+                    if (screen.orientation && screen.orientation.unlock) {
+                        screen.orientation.unlock();
+                    }
+                } catch (err) {}
 
                 try {
                     if (isFullscreenActive()) {
@@ -1763,12 +1761,19 @@
                     usedNativeFullscreen = false;
                     appShell.classList.remove("is-expanded");
                     document.body.classList.remove("player-expanded");
+                    try {
+                        if (screen.orientation && screen.orientation.unlock) {
+                            screen.orientation.unlock();
+                        }
+                    } catch (err) {}
                 }
                 syncFullscreenUI();
             }
 
             document.addEventListener("fullscreenchange", handleFullscreenChange);
             document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+            window.addEventListener("resize", updateRotatedDimensions);
+            window.addEventListener("orientationchange", () => setTimeout(updateRotatedDimensions, 80));
 
             function renderTapeList() {
                 tapeList.innerHTML = "";
