@@ -54,24 +54,6 @@
                 align-items: center;
             }
 
-            .app-shell.is-expanded,
-            .app-shell:fullscreen,
-            .app-shell:-webkit-full-screen {
-                position: fixed;
-                inset: 0;
-                z-index: 9999;
-                width: 100vw;
-                height: 100dvh;
-                max-width: 100%;
-                background: radial-gradient(circle at 50% 42%, #2c1e3d 0%, #16111f 55%, #09070c 100%);
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                padding: 10px;
-                overflow: hidden;
-            }
-
             .container {
                 width: 100%;
                 max-width: 460px;
@@ -80,43 +62,9 @@
                 gap: 22px;
             }
 
-            .app-shell.is-expanded .letter-paper,
-            .app-shell:fullscreen .letter-paper,
-            .app-shell:-webkit-full-screen .letter-paper {
-                display: none;
-            }
-
-            .app-shell.is-expanded .container,
-            .app-shell:fullscreen .container,
-            .app-shell:-webkit-full-screen .container {
-                width: min(94vw, calc(92dvh * 1.42));
-                height: auto;
-                aspect-ratio: 1.42 / 1;
-                max-width: none;
-                gap: 0;
-                flex-shrink: 0;
-                justify-content: center;
-                align-items: center;
-            }
-
-            @media (orientation: portrait) {
-                .app-shell.is-expanded .container,
-                .app-shell:fullscreen .container,
-                .app-shell:-webkit-full-screen .container {
-                    position: absolute;
-                    top: 50%;
-                    left: 50%;
-                    width: min(92dvh, calc(94vw * 1.42));
-                    height: auto;
-                    aspect-ratio: 1.42 / 1;
-                    transform: translate(-50%, -50%) rotate(90deg);
-                    transform-origin: center center;
-                }
-            }
-
             /* =========================================
-       REPRODUCTOR DE CASETES (ESTILO WALKMAN)
-       ========================================= */
+               REPRODUCTOR DE CASETES (ESTILO WALKMAN)
+               ========================================= */
             .walkman {
                 background: linear-gradient(160deg, #3a3c47 0%, var(--walkman-body) 55%, #1e1f26 100%);
                 border-radius: 26px;
@@ -216,7 +164,6 @@
                 background: #333642;
             }
 
-            /* Detalles extra visibles solo en modo reproductor expandido */
             .chassis-screws,
             .deck-clasp,
             .lcd-status-row,
@@ -265,9 +212,7 @@
                 pointer-events: none;
             }
 
-            /* =========================================
-       SELECTOR DE CINTAS AL DAR EJECT
-       ========================================= */
+            /* Selector de cintas al dar EJECT */
             .tape-tray {
                 position: absolute;
                 inset: 0;
@@ -413,22 +358,10 @@
                 background: #121216;
                 border: 1px solid #4a4a58;
             }
-            .screw.tl {
-                top: 7px;
-                left: 7px;
-            }
-            .screw.tr {
-                top: 7px;
-                right: 7px;
-            }
-            .screw.bl {
-                bottom: 7px;
-                left: 7px;
-            }
-            .screw.br {
-                bottom: 7px;
-                right: 7px;
-            }
+            .screw.tl { top: 7px; left: 7px; }
+            .screw.tr { top: 7px; right: 7px; }
+            .screw.bl { bottom: 7px; left: 7px; }
+            .screw.br { bottom: 7px; right: 7px; }
 
             .cassette-label {
                 background: var(--cassette-label);
@@ -546,12 +479,8 @@
             }
 
             @keyframes spin {
-                from {
-                    transform: rotate(0deg);
-                }
-                to {
-                    transform: rotate(360deg);
-                }
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
             }
 
             .cassette-bottom {
@@ -793,7 +722,7 @@
                 opacity: 1;
             }
 
-            /* Botonera mecánica física del reproductor */
+            /* Botonera mecánica física */
             .mech-buttons {
                 display: grid;
                 grid-template-columns: repeat(7, 1fr);
@@ -863,19 +792,55 @@
             }
 
             /* =========================================
-       MODO REPRODUCTOR REAL (EXPANDIDO / CUADRADO)
-       ========================================= */
+               MODO REPRODUCTOR REAL (EXPANDIDO / FULLSCREEN)
+               ========================================= */
+            .app-shell.is-expanded,
+            .app-shell:fullscreen,
+            .app-shell:-webkit-full-screen {
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                background: radial-gradient(circle at 50% 35%, #2c1e3d 0%, #16111f 60%, #09070c 100%);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+                    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+                overflow: hidden;
+            }
+
+            .app-shell.is-expanded .letter-paper,
+            .app-shell:fullscreen .letter-paper,
+            .app-shell:-webkit-full-screen .letter-paper {
+                display: none;
+            }
+
+            .app-shell.is-expanded .container,
+            .app-shell:fullscreen .container,
+            .app-shell:-webkit-full-screen .container {
+                width: 100%;
+                height: 100%;
+                max-width: 480px;
+                max-height: 100%;
+                gap: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
             .app-shell.is-expanded .walkman,
             .app-shell:fullscreen .walkman,
             .app-shell:-webkit-full-screen .walkman {
                 width: 100%;
                 height: 100%;
-                display: grid;
-                grid-template-columns: 1.92fr 1fr;
-                grid-template-rows: auto 1fr auto;
-                column-gap: 10px;
-                row-gap: 8px;
-                padding: 11px 12px 12px;
+                max-height: 820px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px;
                 border-radius: 22px;
                 border: 3px solid #595d6e;
                 background: linear-gradient(165deg, #434654 0%, #2b2d36 42%, #1b1c23 100%);
@@ -917,36 +882,31 @@
                 transform: translateY(-50%) rotate(-30deg);
             }
 
-            .chassis-screw.tl {
-                top: 8px;
-                left: 8px;
-            }
-            .chassis-screw.tr {
-                top: 8px;
-                right: 8px;
-            }
-            .chassis-screw.bl {
-                bottom: 8px;
-                left: 8px;
-            }
-            .chassis-screw.br {
-                bottom: 8px;
-                right: 8px;
+            .chassis-screw.tl { top: 8px; left: 8px; }
+            .chassis-screw.tr { top: 8px; right: 8px; }
+            .chassis-screw.bl { bottom: 8px; left: 8px; }
+            .chassis-screw.br { bottom: 8px; right: 8px; }
+
+            .app-shell.is-expanded .walkman-top,
+            .app-shell:fullscreen .walkman-top,
+            .app-shell:-webkit-full-screen .walkman-top {
+                flex: 0 0 auto;
+                margin-bottom: 0;
+                padding: 6px 10px;
+                border-radius: 12px;
+                background: linear-gradient(180deg, #e7eaef 0%, #bec3ce 100%);
+                border: 1px solid #8a909e;
             }
 
             .app-shell.is-expanded .deck-door,
             .app-shell:fullscreen .deck-door,
             .app-shell:-webkit-full-screen .deck-door {
-                grid-column: 1;
-                grid-row: 2;
-                height: 100%;
-                min-height: 0;
+                flex: 0 0 auto;
                 width: 100%;
-                container-type: size;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                padding: 6px;
+                padding: 10px;
                 border-radius: 15px;
                 border: 3px solid #63687b;
                 background: radial-gradient(circle at center, #1b1c24 0%, #0f1014 100%);
@@ -955,129 +915,22 @@
                     0 2px 0 rgba(255, 255, 255, 0.14);
             }
 
-            .app-shell.is-expanded .deck-clasp,
-            .app-shell:fullscreen .deck-clasp,
-            .app-shell:-webkit-full-screen .deck-clasp {
-                display: none;
-            }
-
-            .app-shell.is-expanded .deck-badge,
-            .app-shell:fullscreen .deck-badge,
-            .app-shell:-webkit-full-screen .deck-badge {
-                bottom: 5px;
-                right: 10px;
-                font-size: 0.52rem;
-                color: rgba(255, 255, 255, 0.48);
-            }
-
             .app-shell.is-expanded .cassette,
             .app-shell:fullscreen .cassette,
             .app-shell:-webkit-full-screen .cassette {
-                width: min(100cqw, calc(100cqh * 1.58));
-                height: auto;
+                width: 100%;
                 max-width: 100%;
-                max-height: 100%;
                 aspect-ratio: 1.58 / 1;
-            }
-
-            .app-shell.is-expanded .walkman.ejected .cassette,
-            .app-shell:fullscreen .walkman.ejected .cassette,
-            .app-shell:-webkit-full-screen .walkman.ejected .cassette {
-                transform: translateY(-10px) rotateX(18deg) scale(0.95);
-            }
-
-            .app-shell.is-expanded .tape-window,
-            .app-shell:fullscreen .tape-window,
-            .app-shell:-webkit-full-screen .tape-window {
-                height: 36%;
-                min-height: 44px;
-                max-height: 68px;
-            }
-
-            .app-shell.is-expanded .reel,
-            .app-shell:fullscreen .reel,
-            .app-shell:-webkit-full-screen .reel {
-                height: 76%;
-                width: auto;
-                aspect-ratio: 1 / 1;
-            }
-
-            .app-shell.is-expanded .reel::before,
-            .app-shell:fullscreen .reel::before,
-            .app-shell:-webkit-full-screen .reel::before {
-                width: 44%;
-                height: 44%;
-            }
-
-            .app-shell.is-expanded .tape-ribbon,
-            .app-shell:fullscreen .tape-ribbon,
-            .app-shell:-webkit-full-screen .tape-ribbon {
-                height: 52%;
-            }
-
-            .app-shell.is-expanded .tape-tray,
-            .app-shell:fullscreen .tape-tray,
-            .app-shell:-webkit-full-screen .tape-tray {
-                padding: 16px 18px;
-                justify-content: flex-start;
-            }
-
-            .app-shell.is-expanded .tape-list,
-            .app-shell:fullscreen .tape-list,
-            .app-shell:-webkit-full-screen .tape-list {
-                max-height: calc(100% - 28px);
-            }
-
-            .app-shell.is-expanded .walkman-top,
-            .app-shell:fullscreen .walkman-top,
-            .app-shell:-webkit-full-screen .walkman-top {
-                grid-column: 1 / -1;
-                grid-row: 1;
-                margin-bottom: 0;
-                padding: 6px 10px;
-                border-radius: 12px;
-                background: linear-gradient(180deg, #e7eaef 0%, #bec3ce 100%);
-                border: 1px solid #8a909e;
-            }
-
-            .app-shell.is-expanded .brand,
-            .app-shell:fullscreen .brand,
-            .app-shell:-webkit-full-screen .brand {
-                font-size: 0.72rem;
-                letter-spacing: 0.9px;
-                gap: 6px;
-            }
-
-            .app-shell.is-expanded .top-right-group,
-            .app-shell:fullscreen .top-right-group,
-            .app-shell:-webkit-full-screen .top-right-group {
-                gap: 6px;
-            }
-
-            .app-shell.is-expanded .lcd-counter,
-            .app-shell:fullscreen .lcd-counter,
-            .app-shell:-webkit-full-screen .lcd-counter {
-                font-size: 0.8rem;
-                padding: 3px 8px;
-            }
-
-            .app-shell.is-expanded .btn-fullscreen,
-            .app-shell:fullscreen .btn-fullscreen,
-            .app-shell:-webkit-full-screen .btn-fullscreen {
-                font-size: 0.68rem;
-                padding: 4px 8px;
             }
 
             .app-shell.is-expanded .side-controls,
             .app-shell:fullscreen .side-controls,
             .app-shell:-webkit-full-screen .side-controls {
-                grid-column: 2;
-                grid-row: 2;
+                flex: 1 1 auto;
+                min-height: 0;
                 display: flex;
                 flex-direction: column;
                 gap: 8px;
-                min-height: 0;
-                min-width: 0;
             }
 
             .app-shell.is-expanded .deck-progress,
@@ -1085,16 +938,11 @@
             .app-shell:-webkit-full-screen .deck-progress {
                 flex: 0 0 auto;
                 margin: 0;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
                 background: linear-gradient(180deg, #151d17 0%, #101612 100%);
                 border: 2px solid #59606e;
                 border-radius: 12px;
-                padding: 8px 9px 7px;
-                box-shadow:
-                    inset 0 3px 10px rgba(0, 0, 0, 0.85),
-                    0 1px 0 rgba(255, 255, 255, 0.1);
+                padding: 8px 10px;
+                box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85);
                 gap: 4px;
             }
 
@@ -1105,19 +953,9 @@
                 justify-content: space-between;
                 align-items: center;
                 font-family: "Share Tech Mono", monospace;
-                font-size: 0.58rem;
+                font-size: 0.62rem;
                 letter-spacing: 0.6px;
                 color: #7dff9b;
-                opacity: 0.92;
-                gap: 4px;
-            }
-
-            .app-shell.is-expanded .song-line,
-            .app-shell:fullscreen .song-line,
-            .app-shell:-webkit-full-screen .song-line {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 1px;
             }
 
             .app-shell.is-expanded .song-line strong,
@@ -1125,7 +963,7 @@
             .app-shell:-webkit-full-screen .song-line strong {
                 font-family: "Share Tech Mono", monospace;
                 color: #b7ffca;
-                font-size: 0.78rem;
+                font-size: 0.82rem;
             }
 
             .app-shell.is-expanded .song-line span,
@@ -1133,16 +971,7 @@
             .app-shell:-webkit-full-screen .song-line span {
                 font-family: "Share Tech Mono", monospace;
                 color: #6fd38a;
-                font-size: 0.66rem;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .app-shell.is-expanded .seek-track,
-            .app-shell:fullscreen .seek-track,
-            .app-shell:-webkit-full-screen .seek-track {
-                height: 16px;
+                font-size: 0.72rem;
             }
 
             .app-shell.is-expanded .seek-rail,
@@ -1150,7 +979,7 @@
             .app-shell:-webkit-full-screen .seek-rail {
                 background: #0b110d;
                 border-color: #2f4b38;
-                height: 5px;
+                height: 6px;
             }
 
             .app-shell.is-expanded .seek-fill,
@@ -1159,182 +988,36 @@
                 background: linear-gradient(90deg, #49e676, #9affb6);
             }
 
-            .app-shell.is-expanded .seek-marker,
-            .app-shell:fullscreen .seek-marker,
-            .app-shell:-webkit-full-screen .seek-marker {
-                background: rgba(183, 255, 202, 0.55);
-            }
-
             .app-shell.is-expanded .tape-tracklist,
             .app-shell:fullscreen .tape-tracklist,
             .app-shell:-webkit-full-screen .tape-tracklist {
                 flex: 1 1 auto;
                 min-height: 0;
                 margin: 0;
-                padding: 7px 8px;
+                padding: 8px;
                 background: linear-gradient(180deg, #141a16 0%, #101512 100%);
                 border: 1.5px solid #485258;
                 border-radius: 10px;
-                gap: 5px;
-            }
-
-            .app-shell.is-expanded .tracklist-header,
-            .app-shell:fullscreen .tracklist-header,
-            .app-shell:-webkit-full-screen .tracklist-header {
-                font-family: "Share Tech Mono", monospace;
-                font-size: 0.58rem;
-                color: #7dff9b;
-            }
-
-            .app-shell.is-expanded .tracklist-counter,
-            .app-shell:fullscreen .tracklist-counter,
-            .app-shell:-webkit-full-screen .tracklist-counter {
-                font-size: 0.6rem;
-                color: #b7ffca;
+                overflow: hidden;
             }
 
             .app-shell.is-expanded .tracklist-items,
             .app-shell:fullscreen .tracklist-items,
             .app-shell:-webkit-full-screen .tracklist-items {
+                flex: 1 1 auto;
+                min-height: 0;
                 max-height: none;
-                flex: 1 1 auto;
-                min-height: 0;
-            }
-
-            .app-shell.is-expanded .track-item,
-            .app-shell:fullscreen .track-item,
-            .app-shell:-webkit-full-screen .track-item {
-                padding: 4px 6px;
-                gap: 6px;
-                border-radius: 6px;
-            }
-
-            .app-shell.is-expanded .track-item.active,
-            .app-shell:fullscreen .track-item.active,
-            .app-shell:-webkit-full-screen .track-item.active {
-                background: rgba(125, 255, 155, 0.14);
-                border-color: rgba(125, 255, 155, 0.55);
-            }
-
-            .app-shell.is-expanded .track-time,
-            .app-shell:fullscreen .track-time,
-            .app-shell:-webkit-full-screen .track-time {
-                font-size: 0.62rem;
-                padding: 1px 5px;
-                color: #8fffab;
-            }
-
-            .app-shell.is-expanded .track-meta strong,
-            .app-shell:fullscreen .track-meta strong,
-            .app-shell:-webkit-full-screen .track-meta strong {
-                font-size: 0.7rem;
-            }
-
-            .app-shell.is-expanded .track-meta span,
-            .app-shell:fullscreen .track-meta span,
-            .app-shell:-webkit-full-screen .track-meta span {
-                font-size: 0.58rem;
-                color: #79b88a;
-            }
-
-            .app-shell.is-expanded .track-playing-dot,
-            .app-shell:fullscreen .track-playing-dot,
-            .app-shell:-webkit-full-screen .track-playing-dot {
-                color: #7dff9b;
-            }
-
-            .app-shell.is-expanded .walkman-body-panel,
-            .app-shell:fullscreen .walkman-body-panel,
-            .app-shell:-webkit-full-screen .walkman-body-panel {
-                flex: 0 0 auto;
-                min-height: 0;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                gap: 6px;
-                padding: 7px 9px;
-                border-radius: 10px;
-                background: linear-gradient(160deg, #323540 0%, #22242c 60%, #191a21 100%);
-                border: 1.5px solid #4d5160;
-                box-shadow:
-                    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-                    inset 0 -3px 8px rgba(0, 0, 0, 0.45);
-                overflow: hidden;
-            }
-
-            .app-shell.is-expanded .speaker-grill,
-            .app-shell:fullscreen .speaker-grill,
-            .app-shell:-webkit-full-screen .speaker-grill {
-                display: none;
-            }
-
-            .body-badges {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 4px;
-            }
-
-            .body-tag {
-                font-family: "Share Tech Mono", monospace;
-                font-size: 0.56rem;
-                letter-spacing: 0.8px;
-                color: #cfd4e0;
-                background: #17181f;
-                border: 1px solid #3f4352;
-                padding: 2px 6px;
-                border-radius: 4px;
-            }
-
-            .speaker-grill {
-                flex: 1 1 auto;
-                min-height: 24px;
-                margin: 7px 0;
-                border-radius: 8px;
-                background-color: #16171d;
-                background-image: radial-gradient(#09090d 1.4px, transparent 1.5px);
-                background-size: 7px 7px;
-                border: 1px solid #3c404f;
-                box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
-            }
-
-            .body-hardware-row {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 6px;
-                font-size: 0.56rem;
-                font-weight: 700;
-                letter-spacing: 1px;
-                color: #aeb4c4;
-            }
-
-            .jack-badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-            }
-
-            .jack-hole {
-                width: 11px;
-                height: 11px;
-                border-radius: 50%;
-                background: radial-gradient(circle, #050507 42%, #7d8394 45%, #373a47 100%);
-                border: 1px solid #121318;
-                flex-shrink: 0;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
             }
 
             .app-shell.is-expanded .mech-buttons,
             .app-shell:fullscreen .mech-buttons,
             .app-shell:-webkit-full-screen .mech-buttons {
-                grid-column: 1 / -1;
-                grid-row: 3;
+                flex: 0 0 auto;
                 grid-template-columns: repeat(7, 1fr);
-                grid-template-rows: 1fr;
-                gap: 6px;
-                padding: 7px;
-                height: auto;
-                align-items: stretch;
+                gap: 5px;
+                padding: 8px 6px;
                 background: #121318;
                 border-radius: 13px;
             }
@@ -1342,17 +1025,12 @@
             .app-shell.is-expanded .mech-btn,
             .app-shell:fullscreen .mech-btn,
             .app-shell:-webkit-full-screen .mech-btn {
-                justify-content: center;
-                padding: 9px 2px 8px;
+                padding: 12px 2px 10px;
                 border-radius: 8px;
                 font-size: 0.56rem;
-                letter-spacing: 0.25px;
-                gap: 3px;
-                min-width: 0;
                 position: relative;
             }
 
-            /* Tactile mechanical key ridges */
             .app-shell.is-expanded .mech-btn::before,
             .app-shell:fullscreen .mech-btn::before,
             .app-shell:-webkit-full-screen .mech-btn::before {
@@ -1366,21 +1044,70 @@
                 background: rgba(0, 0, 0, 0.16);
             }
 
-            .app-shell.is-expanded #btnEject,
-            .app-shell:fullscreen #btnEject,
-            .app-shell:-webkit-full-screen #btnEject {
-                background: linear-gradient(180deg, #f3d5c0 0%, #d4a382 100%);
-            }
+            /* Diseño Deck apaisado (Celular acostado / PC) */
+            @media (orientation: landscape) {
+                .app-shell.is-expanded .container,
+                .app-shell:fullscreen .container,
+                .app-shell:-webkit-full-screen .container {
+                    max-width: min(960px, 96vw);
+                    max-height: 94vh;
+                }
 
-            .app-shell.is-expanded #btnEject.pressed,
-            .app-shell:fullscreen #btnEject.pressed,
-            .app-shell:-webkit-full-screen #btnEject.pressed {
-                background: linear-gradient(180deg, #d8b197 0%, #b58262 100%);
+                .app-shell.is-expanded .walkman,
+                .app-shell:fullscreen .walkman,
+                .app-shell:-webkit-full-screen .walkman {
+                    display: grid;
+                    grid-template-columns: 1.45fr 1fr;
+                    grid-template-rows: auto 1fr auto;
+                    column-gap: 12px;
+                    row-gap: 10px;
+                    max-height: 540px;
+                }
+
+                .app-shell.is-expanded .walkman-top,
+                .app-shell:fullscreen .walkman-top,
+                .app-shell:-webkit-full-screen .walkman-top {
+                    grid-column: 1 / -1;
+                    grid-row: 1;
+                }
+
+                .app-shell.is-expanded .deck-door,
+                .app-shell:fullscreen .deck-door,
+                .app-shell:-webkit-full-screen .deck-door {
+                    grid-column: 1;
+                    grid-row: 2;
+                    height: 100%;
+                    min-height: 0;
+                }
+
+                .app-shell.is-expanded .cassette,
+                .app-shell:fullscreen .cassette,
+                .app-shell:-webkit-full-screen .cassette {
+                    width: auto;
+                    height: 100%;
+                    max-height: 100%;
+                    max-width: 100%;
+                }
+
+                .app-shell.is-expanded .side-controls,
+                .app-shell:fullscreen .side-controls,
+                .app-shell:-webkit-full-screen .side-controls {
+                    grid-column: 2;
+                    grid-row: 2;
+                    min-height: 0;
+                }
+
+                .app-shell.is-expanded .mech-buttons,
+                .app-shell:fullscreen .mech-buttons,
+                .app-shell:-webkit-full-screen .mech-buttons {
+                    grid-column: 1 / -1;
+                    grid-row: 3;
+                }
             }
 
             /* =========================================
-       HOJA DE CARTA
-       ========================================= */
+               HOJA DE CARTA
+               ========================================= */
             .letter-paper {
                 background: var(--paper);
                 color: var(--ink);
@@ -1406,9 +1133,7 @@
                 background: rgba(255, 94, 126, 0.35);
             }
 
-            .letter-content {
-                padding-left: 18px;
-            }
+            .letter-content { padding-left: 18px; }
 
             .letter-date {
                 font-family: "Caveat", cursive;
@@ -1447,7 +1172,6 @@
     <body>
         <div class="app-shell" id="appShell">
             <main class="container">
-                <!-- REPRODUCTOR DE CASETES (WALKMAN) -->
                 <section class="walkman" id="walkman">
                     <div class="chassis-screws" aria-hidden="true">
                         <span class="chassis-screw tl"></span>
@@ -1475,13 +1199,11 @@
                         </div>
                     </div>
 
-                    <!-- PUERTA CON CRISTAL Y CASETE ADENTRO -->
                     <div class="deck-door">
                         <div class="deck-glass"></div>
                         <div class="deck-clasp">STEREO CASSETTE PLAYER</div>
                         <div class="deck-badge">AUTO REVERSE • DOLBY NR</div>
 
-                        <!-- BANDEJA SELECTORA DE CINTAS (SE ABRE CON EJECT) -->
                         <div class="tape-tray" id="tapeTray">
                             <div class="tray-header">
                                 <span>📼 Elige una cinta</span>
@@ -1517,9 +1239,7 @@
                         </div>
                     </div>
 
-                    <!-- PANTALLA Y CUERPO LATERAL -->
                     <div class="side-controls">
-                        <!-- TÍTULO Y BARRA DE CINTA -->
                         <div class="deck-progress">
                             <div class="lcd-status-row">
                                 <span id="lcdState">■ STOP</span>
@@ -1547,7 +1267,6 @@
                             </div>
                         </div>
 
-                        <!-- LISTA DE CANCIONES DE LA CINTA ACTUAL -->
                         <div class="tape-tracklist" id="tapeTracklist">
                             <div class="tracklist-header">
                                 <span>🎵 Pistas de la cinta</span>
@@ -1556,7 +1275,6 @@
                             <div class="tracklist-items" id="tracklistItems"></div>
                         </div>
 
-                        <!-- RELLENO DE CUERPO DEL REPRODUCTOR (MODO EXPANDIDO) -->
                         <div class="walkman-body-panel" aria-hidden="true">
                             <div class="body-badges">
                                 <span class="body-tag">MEGA BASS</span>
@@ -1573,7 +1291,6 @@
                         </div>
                     </div>
 
-                    <!-- BOTONES MECÁNICOS -->
                     <div class="mech-buttons">
                         <button type="button" class="mech-btn" id="btnRew" title="Mantén presionado para retroceder">
                             <span class="icon">◀◀</span>
@@ -1614,7 +1331,6 @@
                     <audio id="audio" preload="metadata"></audio>
                 </section>
 
-                <!-- CARTA -->
                 <article class="letter-paper">
                     <div class="letter-content">
                         <div class="letter-date">Diciembre, 2026</div>
@@ -1631,12 +1347,6 @@
         </div>
 
         <script>
-            // =====================================================
-            // AGREGA O EDITA TUS CANCIONES / CINTAS AQUÍ
-            // Cada cinta apunta a un archivo de audio (src) y puede
-            // incluir varias canciones en `tracks`, indicando en qué
-            // minuto inicia cada una ("mm:ss" o segundos).
-            // =====================================================
             const CINTAS = [
                 {
                     side: "CINTA 01",
@@ -1807,20 +1517,14 @@
             let usedNativeFullscreen = false;
 
             function parseTimeToSeconds(val) {
-                if (typeof val === "number" && Number.isFinite(val)) {
-                    return Math.max(0, val);
-                }
+                if (typeof val === "number" && Number.isFinite(val)) return Math.max(0, val);
                 if (typeof val !== "string") return 0;
                 const clean = val.trim();
                 if (!clean) return 0;
                 const parts = clean.split(":").map(Number);
                 if (parts.some(n => !Number.isFinite(n) || n < 0)) return 0;
-                if (parts.length === 3) {
-                    return parts[0] * 3600 + parts[1] * 60 + parts[2];
-                }
-                if (parts.length === 2) {
-                    return parts[0] * 60 + parts[1];
-                }
+                if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+                if (parts.length === 2) return parts[0] * 60 + parts[1];
                 return parts[0] || 0;
             }
 
@@ -1832,10 +1536,7 @@
                 const s = total % 60;
                 const mm = `${m < 10 ? "0" : ""}${m}`;
                 const ss = `${s < 10 ? "0" : ""}${s}`;
-                if (h > 0) {
-                    return `${h}:${mm}:${ss}`;
-                }
-                return `${mm}:${ss}`;
+                return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
             }
 
             function escapeHtml(str) {
@@ -1873,11 +1574,8 @@
                 const time = Number.isFinite(sec) ? Math.max(0, sec) : 0;
                 let activeIdx = 0;
                 for (let i = 0; i < tracks.length; i++) {
-                    if (time + 0.05 >= tracks[i].startSec) {
-                        activeIdx = i;
-                    } else {
-                        break;
-                    }
+                    if (time + 0.05 >= tracks[i].startSec) activeIdx = i;
+                    else break;
                 }
                 return activeIdx;
             }
@@ -1945,9 +1643,7 @@
                         </div>
                         <span class="track-playing-dot" aria-hidden="true">▶</span>
                     `;
-                    btn.addEventListener("click", () => {
-                        jumpToTrack(idx, true);
-                    });
+                    btn.addEventListener("click", () => jumpToTrack(idx, true));
                     tracklistItems.appendChild(btn);
                 });
             }
@@ -1969,9 +1665,7 @@
 
                 if (autoPlay) {
                     walkman.classList.remove("ejected");
-                    audio.play().catch(() => {
-                        updateButtonStates();
-                    });
+                    audio.play().catch(() => updateButtonStates());
                 }
                 updateButtonStates();
             }
@@ -2001,17 +1695,11 @@
                 btnEject.classList.toggle("pressed", isEjected);
 
                 let statusLabel = "■ STOP";
-                if (isEjected) {
-                    statusLabel = "⏏ OPEN";
-                } else if (activeScanBtn === btnRew) {
-                    statusLabel = "◀◀ REW";
-                } else if (activeScanBtn === btnFwd) {
-                    statusLabel = "▶▶ FF";
-                } else if (isPlaying) {
-                    statusLabel = "▶ PLAY";
-                } else if (isPaused) {
-                    statusLabel = "❚❚ PAUSE";
-                }
+                if (isEjected) statusLabel = "⏏ OPEN";
+                else if (activeScanBtn === btnRew) statusLabel = "◀◀ REW";
+                else if (activeScanBtn === btnFwd) statusLabel = "▶▶ FF";
+                else if (isPlaying) statusLabel = "▶ PLAY";
+                else if (isPaused) statusLabel = "❚❚ PAUSE";
                 lcdState.textContent = isRandom ? `${statusLabel} • RND` : statusLabel;
             }
 
@@ -2046,17 +1734,7 @@
                             usedNativeFullscreen = true;
                         }
                     }
-                } catch (err) {
-                    // Fallback CSS full-viewport stays active via .is-expanded
-                }
-
-                try {
-                    if (screen.orientation && screen.orientation.lock) {
-                        await screen.orientation.lock("landscape");
-                    }
-                } catch (err) {
-                    // Portrait CSS rotation handles devices that reject orientation.lock
-                }
+                } catch (err) {}
                 syncFullscreenUI();
             }
 
@@ -2066,18 +1744,9 @@
                 usedNativeFullscreen = false;
 
                 try {
-                    if (screen.orientation && screen.orientation.unlock) {
-                        screen.orientation.unlock();
-                    }
-                } catch (err) {}
-
-                try {
                     if (isFullscreenActive()) {
-                        if (document.exitFullscreen) {
-                            await document.exitFullscreen();
-                        } else if (document.webkitExitFullscreen) {
-                            await document.webkitExitFullscreen();
-                        }
+                        if (document.exitFullscreen) await document.exitFullscreen();
+                        else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
                     }
                 } catch (err) {}
 
@@ -2085,11 +1754,8 @@
             }
 
             btnFullscreen.addEventListener("click", () => {
-                if (!isExpandedActive()) {
-                    enterExpandedPlayer();
-                } else {
-                    exitExpandedPlayer();
-                }
+                if (!isExpandedActive()) enterExpandedPlayer();
+                else exitExpandedPlayer();
             });
 
             function handleFullscreenChange() {
@@ -2097,11 +1763,6 @@
                     usedNativeFullscreen = false;
                     appShell.classList.remove("is-expanded");
                     document.body.classList.remove("player-expanded");
-                    try {
-                        if (screen.orientation && screen.orientation.unlock) {
-                            screen.orientation.unlock();
-                        }
-                    } catch (err) {}
                 }
                 syncFullscreenUI();
             }
@@ -2122,18 +1783,16 @@
                             ? `${tracks.length} canciones • ${tracks.map(t => t.song).join(", ")}`
                             : `${tracks[0].artist} — "${cinta.labelTitle}"`;
                     btn.innerHTML = `
-          <div class="tape-option-left">
-            <span class="mini-swatch" style="background: linear-gradient(135deg, ${escapeHtml(cinta.stripe1)}, ${escapeHtml(cinta.stripe2)});"></span>
-            <div class="tape-option-info">
-              <strong>${escapeHtml(titleText)}</strong>
-              <span>${escapeHtml(subtitleText)}</span>
-            </div>
-          </div>
-          <span class="tape-side-tag">${escapeHtml(cinta.side)}</span>
-        `;
-                    btn.addEventListener("click", () => {
-                        loadTape(idx, true);
-                    });
+                        <div class="tape-option-left">
+                            <span class="mini-swatch" style="background: linear-gradient(135deg, ${escapeHtml(cinta.stripe1)}, ${escapeHtml(cinta.stripe2)});"></span>
+                            <div class="tape-option-info">
+                                <strong>${escapeHtml(titleText)}</strong>
+                                <span>${escapeHtml(subtitleText)}</span>
+                            </div>
+                        </div>
+                        <span class="tape-side-tag">${escapeHtml(cinta.side)}</span>
+                    `;
+                    btn.addEventListener("click", () => loadTape(idx, true));
                     tapeList.appendChild(btn);
                 });
             }
@@ -2163,17 +1822,13 @@
                 labelStripes.style.setProperty("--stripe-1", cinta.stripe1);
                 labelStripes.style.setProperty("--stripe-2", cinta.stripe2);
 
-                if (cinta.note) {
-                    letterBody.textContent = cinta.note;
-                }
+                if (cinta.note) letterBody.textContent = cinta.note;
 
                 renderTapeList();
 
                 if (autoCloseAndPlay) {
                     walkman.classList.remove("ejected");
-                    audio.play().catch(() => {
-                        updateButtonStates();
-                    });
+                    audio.play().catch(() => updateButtonStates());
                 }
                 updateButtonStates();
             }
@@ -2200,9 +1855,7 @@
                 stopScanning();
 
                 wasPlayingBeforeScan = !audio.paused;
-                if (!audio.paused) {
-                    audio.pause();
-                }
+                if (!audio.paused) audio.pause();
 
                 activeScanBtn = btnEl;
                 btnEl.classList.add("pressed");
@@ -2221,14 +1874,12 @@
                         stopScanning();
                         return;
                     }
-
                     if (dur > 0 && nextTime >= dur) {
                         audio.currentTime = dur;
                         updateSeekUI(dur);
                         stopScanning();
                         return;
                     }
-
                     audio.currentTime = nextTime;
                     updateSeekUI(nextTime);
                 };
@@ -2246,7 +1897,6 @@
                     },
                     { passive: false },
                 );
-
                 btnFwd.addEventListener(
                     evtName,
                     e => {
@@ -2281,13 +1931,9 @@
 
             function getNextIndex() {
                 if (CINTAS.length <= 1) return 0;
-                if (!isRandom) {
-                    return (currentIndex + 1) % CINTAS.length;
-                }
+                if (!isRandom) return (currentIndex + 1) % CINTAS.length;
                 let nextIdx = currentIndex;
-                while (nextIdx === currentIndex) {
-                    nextIdx = Math.floor(Math.random() * CINTAS.length);
-                }
+                while (nextIdx === currentIndex) nextIdx = Math.floor(Math.random() * CINTAS.length);
                 return nextIdx;
             }
 
@@ -2308,27 +1954,19 @@
                     });
                     if (candidates.length > 0) {
                         const pick = candidates[Math.floor(Math.random() * candidates.length)];
-                        if (pick.tapeIdx === currentIndex) {
-                            jumpToTrack(pick.trackIdx, true);
-                        } else {
-                            loadTape(pick.tapeIdx, true, pick.trackIdx);
-                        }
+                        if (pick.tapeIdx === currentIndex) jumpToTrack(pick.trackIdx, true);
+                        else loadTape(pick.tapeIdx, true, pick.trackIdx);
                         return;
                     }
                 }
-
                 if (currentTrackIndex + 1 < currentTracks.length) {
                     jumpToTrack(currentTrackIndex + 1, true);
                     return;
                 }
-
                 playNextTape();
             }
 
-            btnNext.addEventListener("click", () => {
-                playNextTrackOrTape();
-            });
-
+            btnNext.addEventListener("click", playNextTrackOrTape);
             btnRand.addEventListener("click", () => {
                 isRandom = !isRandom;
                 updateButtonStates();
@@ -2379,9 +2017,7 @@
             });
 
             audio.addEventListener("timeupdate", () => {
-                if (!activeScanBtn && !isDraggingSeek) {
-                    updateSeekUI(audio.currentTime);
-                }
+                if (!activeScanBtn && !isDraggingSeek) updateSeekUI(audio.currentTime);
             });
 
             function seekFromPointer(clientX, clientY) {
@@ -2400,9 +2036,7 @@
                 e.preventDefault();
                 isDraggingSeek = true;
                 seekBar.classList.add("dragging");
-                if (seekBar.setPointerCapture) {
-                    seekBar.setPointerCapture(e.pointerId);
-                }
+                if (seekBar.setPointerCapture) seekBar.setPointerCapture(e.pointerId);
                 seekFromPointer(e.clientX, e.clientY);
             });
 
